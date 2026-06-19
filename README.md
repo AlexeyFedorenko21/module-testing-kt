@@ -63,6 +63,23 @@ docker compose -p opencart ps
 docker compose -p opencart down
 ```
 
+### Если образ OpenCart не скачивается (`... not found`)
+
+Кастомный образ курса периодически меняет теги. Узнать актуальные теги:
+
+```powershell
+$t = (Invoke-RestMethod "https://auth.docker.io/token?service=registry.docker.io&scope=repository:agridyaev/opencart:pull").token
+(Invoke-RestMethod "https://registry-1.docker.io/v2/agridyaev/opencart/tags/list" -Headers @{Authorization="Bearer $t"}).tags
+```
+
+Затем впишите рабочий тег в `.env`:
+
+```
+OPENCART_IMAGE=agridyaev/opencart:НУЖНЫЙ_ТЕГ
+```
+
+и снова выполните `docker compose -p opencart up -d`.
+
 ---
 
 ## 🧪 Шаг 2. Установить зависимости и запустить тесты
