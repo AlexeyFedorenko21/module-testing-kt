@@ -42,10 +42,11 @@
 cp .env.example .env
 
 # поднять контейнеры в фоне
-docker compose up -d
+# флаг -p задаёт имя проекта (нужен, т.к. имя папки содержит кириллицу)
+docker compose -p opencart up -d
 
 # проверить, что контейнеры запущены
-docker ps
+docker compose -p opencart ps
 ```
 
 После старта (первый запуск занимает 1–2 минуты) магазин доступен по адресам:
@@ -59,7 +60,7 @@ docker ps
 Остановить и удалить контейнеры:
 
 ```bash
-docker compose down
+docker compose -p opencart down
 ```
 
 ---

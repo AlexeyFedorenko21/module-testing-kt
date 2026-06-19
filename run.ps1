@@ -13,8 +13,9 @@ docker --version
 docker compose version
 
 Write-Host "`n==> 2/5  Starting containers (OpenCart + MariaDB + phpMyAdmin)..." -ForegroundColor Cyan
-docker compose up -d
-docker ps
+# Explicit project name: the folder name is non-ASCII, so Compose cannot derive one.
+docker compose -p opencart up -d
+docker compose -p opencart ps
 
 Write-Host "`n==> 3/5  Waiting for the shop at http://localhost:8080 (up to 3 min)..." -ForegroundColor Cyan
 $ok = $false
@@ -41,4 +42,4 @@ Write-Host "`n==> 5/5  Running autotests (pytest)..." -ForegroundColor Cyan
 .\.venv\Scripts\python.exe -m pytest -v --html=report.html --self-contained-html
 
 Write-Host "`nDone. HTML report: report.html (open it in a browser)." -ForegroundColor Green
-Write-Host "Stop the site later with:  docker compose down" -ForegroundColor DarkGray
+Write-Host "Stop the site later with:  docker compose -p opencart down" -ForegroundColor DarkGray
