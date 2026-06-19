@@ -12,9 +12,9 @@ class MainPage(BasePage):
     FEATURED_PRODUCTS = (By.CSS_SELECTOR, ".product-thumb")
     CURRENCY_DROPDOWN = (By.CSS_SELECTOR, "#form-currency .dropdown-toggle")
     CURRENCY_EUR = (By.CSS_SELECTOR, "#form-currency a[href*='EUR'], #form-currency button[name='EUR']")
-    MY_ACCOUNT = (By.CSS_SELECTOR, "a[title='My Account']")
-    REGISTER_LINK = (By.LINK_TEXT, "Register")
-    LOGIN_LINK = (By.LINK_TEXT, "Login")
+    MY_ACCOUNT = (By.CSS_SELECTOR, "a[title='My Account'], #header .dropdown > a.dropdown-toggle")
+    REGISTER_LINK = (By.CSS_SELECTOR, "a[href*='account/register'], a[href*='account.register']")
+    LOGIN_LINK = (By.CSS_SELECTOR, "a[href*='account/login'], a[href*='account.login']")
     CART_BUTTON = (By.CSS_SELECTOR, "#header-cart button")
     CART_TOTAL = (By.CSS_SELECTOR, "#header-cart .dropdown-toggle, #cart-total")
 

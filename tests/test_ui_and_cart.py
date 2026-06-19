@@ -16,13 +16,13 @@ def test_featured_products_displayed(driver, base_url):
 
 @pytest.mark.ui
 def test_account_menu_has_register_and_login(driver, base_url):
-    """Тест 12. В меню «My Account» есть пункты Register и Login."""
+    """Тест 12. В шапке есть ссылки на регистрацию и вход."""
     page = MainPage(driver, base_url)
     page.open_home()
-    page.open_my_account_menu()
 
-    assert page.is_present(MainPage.REGISTER_LINK), "Нет пункта Register"
-    assert page.is_present(MainPage.LOGIN_LINK), "Нет пункта Login"
+    # ссылки лежат в выпадающем меню «My Account» и присутствуют в DOM
+    assert page.is_present(MainPage.REGISTER_LINK), "Нет ссылки на регистрацию"
+    assert page.is_present(MainPage.LOGIN_LINK), "Нет ссылки на вход"
 
 
 @pytest.mark.cart

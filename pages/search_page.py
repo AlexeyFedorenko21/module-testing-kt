@@ -26,5 +26,8 @@ class SearchPage(BasePage):
         return self.is_present(self.NO_RESULTS, timeout=5)
 
     def add_first_to_cart(self):
-        buttons = self.find_all(self.ADD_TO_CART_BUTTONS)
-        buttons[0].click()
+        button = self.find_all(self.ADD_TO_CART_BUTTONS)[0]
+        # прокручиваем к кнопке и кликаем через JS:
+        # обычный клик перехватывает футер/всплывающие элементы
+        self.driver.execute_script("arguments[0].scrollIntoView({block:'center'});", button)
+        self.driver.execute_script("arguments[0].click();", button)
