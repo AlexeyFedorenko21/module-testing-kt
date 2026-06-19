@@ -6,7 +6,10 @@ from pages.base_page import BasePage
 
 class SearchPage(BasePage):
     PRODUCTS = (By.CSS_SELECTOR, ".product-thumb")
-    PRODUCT_TITLES = (By.CSS_SELECTOR, ".product-thumb .description h4 a, .product-thumb h4 a")
+    PRODUCT_TITLES = (
+        By.CSS_SELECTOR,
+        ".product-thumb .description h4 a, .product-thumb .caption a, .product-thumb h4 a",
+    )
     NO_RESULTS = (By.XPATH, "//*[@id='content']//p[contains(text(),'There is no product')]")
     HEADING = (By.CSS_SELECTOR, "#content h1")
     ADD_TO_CART_BUTTONS = (By.CSS_SELECTOR, "button[formaction*='cart.add'], button[onclick*='cart.add']")

@@ -45,13 +45,22 @@ def test_register_new_user(driver, base_url):
 
 @pytest.mark.account
 def test_register_requires_agreement(driver, base_url):
-    """Тест 9. Регистрация без обязательных полей выдаёт ошибку валидации."""
+    """Тест 9. Регистрация без согласия с политикой выдаёт ошибку."""
     page = RegisterPage(driver, base_url)
     page.open_register()
-    # отправляем пустую форму
-    page.click(RegisterPage.CONTINUE_BUTTON)
+    # все поля заполнены, но галочка согласия НЕ отмечена
+    page.register(
+        first_name="Ivan",
+        last_name="Testov",
+        email=unique_email(),
+        password="StrongPass123",
+        telephone="+79991234567",
+        accept=False,
+    )
 
-    assert page.has_validation_error(), "Ожидалась ошибка валидации пустой формы"
+    assert page.has_validation_error(), (
+        "Ожидалась ошибка о необходимости принять политику конфиденциальности"
+    )
 
 
 @pytest.mark.account

@@ -1,0 +1,89 @@
+
+======================================================================
+[HOME] http://localhost:8080/
+  title   : 'Your Store'
+  cur_url : 'http://localhost:8080/'
+  h1      : []
+
+======================================================================
+[REGISTER] http://localhost:8080/index.php?route=account/register
+  title   : 'Register Account'
+  cur_url : 'http://localhost:8080/index.php?route=account/register'
+  h1      : ['Register Account']
+    input  id=''                             name='code'               type='hidden'
+    input  id=''                             name='redirect'           type='hidden'
+    input  id=''                             name='search'             type='text'
+    input  id='input-firstname'              name='firstname'          type='text'
+    input  id='input-lastname'               name='lastname'           type='text'
+    input  id='input-email'                  name='email'              type='email'
+    input  id='input-password'               name='password'           type='password'
+    input  id=''                             name='newsletter'         type='hidden'
+    input  id='input-newsletter'             name='newsletter'         type='checkbox'
+    input  id=''                             name='agree'              type='checkbox'
+    button id=''                             text=''                        formaction=None
+    button id=''                             text='0 item(s) - $0.00'       formaction=None
+    button id=''                             text=''                        formaction=None
+    button id=''                             text='Continue'                formaction=None
+
+======================================================================
+[LOGIN] http://localhost:8080/index.php?route=account/login
+  title   : 'Account Login'
+  cur_url : 'http://localhost:8080/index.php?route=account/login'
+  h1      : ['Register Account']
+    input  id=''                             name='code'               type='hidden'
+    input  id=''                             name='redirect'           type='hidden'
+    input  id=''                             name='search'             type='text'
+    input  id='input-firstname'              name='firstname'          type='text'
+    input  id='input-lastname'               name='lastname'           type='text'
+    input  id='input-email'                  name='email'              type='email'
+    input  id='input-password'               name='password'           type='password'
+    input  id=''                             name='newsletter'         type='hidden'
+    input  id='input-newsletter'             name='newsletter'         type='checkbox'
+    input  id=''                             name='agree'              type='checkbox'
+    button id=''                             text=''                        formaction=None
+    button id=''                             text='0 item(s) - $0.00'       formaction=None
+    button id=''                             text=''                        formaction=None
+    button id=''                             text='Continue'                formaction=None
+
+======================================================================
+[SEARCH] http://localhost:8080/index.php?route=product/search&search=MacBook
+  title   : 'Search - MacBook'
+  cur_url : 'http://localhost:8080/index.php?route=product/search&search=MacBook'
+  h1      : ['Search - MacBook']
+    input  id=''                             name='code'               type='hidden'
+    input  id=''                             name='redirect'           type='hidden'
+    input  id=''                             name='search'             type='text'
+    input  id='input-search'                 name='search'             type='text'
+    input  id='input-description'            name='description'        type='checkbox'
+    input  id='input-sub-category'           name='sub_category'       type='checkbox'
+    input  id=''                             name='product_id'         type='hidden'
+    input  id=''                             name='quantity'           type='hidden'
+    input  id=''                             name='product_id'         type='hidden'
+    input  id=''                             name='quantity'           type='hidden'
+    input  id=''                             name='product_id'         type='hidden'
+    input  id=''                             name='quantity'           type='hidden'
+    button id=''                             text=''                        formaction=None
+    button id=''                             text='0 item(s) - $0.00'       formaction=None
+    button id=''                             text=''                        formaction=None
+    button id='button-search'                text='Search'                  formaction=None
+    button id='button-list'                  text=''                        formaction=None
+    button id='button-grid'                  text=''                        formaction=None
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=checkout/cart.add'
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=account/wishlist.add'
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=product/compare.add'
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=checkout/cart.add'
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=account/wishlist.add'
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=product/compare.add'
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=checkout/cart.add'
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=account/wishlist.add'
+    button id=''                             text=''                        formaction='http://localhost:8080/en-gb?route=product/compare.add'
+    select id='input-category'               name='category_id'
+    select id='input-sort'                   name=''
+    select id='input-limit'                  name=''
+  product-thumb count: 3
+
+======================================================================
+[CONTACT] http://localhost:8080/index.php?route=information/contact
+  title   : 'Contact Us'
+  cur_url : 'http://localhost:8080/index.php?route=information/contact'
+  h1      : ['Contact Us']

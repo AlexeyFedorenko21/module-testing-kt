@@ -9,7 +9,7 @@ class LoginPage(BasePage):
 
     EMAIL = (By.ID, "input-email")
     PASSWORD = (By.ID, "input-password")
-    LOGIN_BUTTON = (By.CSS_SELECTOR, "button[type='submit']")
+    LOGIN_BUTTON = (By.XPATH, "//button[normalize-space()='Login']")
     ALERT_DANGER = (By.CSS_SELECTOR, ".alert-danger")
 
     def open_login(self):
