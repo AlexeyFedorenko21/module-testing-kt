@@ -10,7 +10,7 @@ services:
       - mariadb_data:/var/lib/mysql
 
   opencart:
-    image: ${OPENCART_IMAGE:-agridyaev/opencart:latest}
+    image: ${OPENCART_IMAGE:-agridyaev/opencart:4.0.2-3-debian-12-r33}
     environment:
       - OPENCART_HOST=localhost
       - OPENCART_DATABASE_HOST=mariadb
