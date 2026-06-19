@@ -12,21 +12,19 @@ services:
   opencart:
     image: ${OPENCART_IMAGE:-agridyaev/opencart:4.0.2-3-debian-12-r33}
     environment:
-      - OPENCART_HOST=localhost
+      # Хост ДОЛЖЕН включать порт, иначе OpenCart строит ссылки на :80.
+      # Если меняете OPENCART_PORT — поменяйте порт и здесь.
+      - OPENCART_HOST=localhost:8080
       - OPENCART_DATABASE_HOST=mariadb
       - OPENCART_DATABASE_PORT_NUMBER=3306
       - OPENCART_DATABASE_USER=bn_opencart
       - OPENCART_DATABASE_PASSWORD=bitnami
       - OPENCART_DATABASE_NAME=bitnami_opencart
     ports:
-      - "${OPENCART_PORT:-8080}:80"
+      # bitnami-образ слушает 8080 ВНУТРИ контейнера (не 80).
+      - "${OPENCART_PORT:-8080}:8080"
     depends_on:
       - mariadb
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:80"]
-      interval: 30s
-      timeout: 10s
-      retries: 5
     volumes:
       - opencart_data:/bitnami/opencart
       - opencart_storage_data:/bitnami/opencart_storage
